@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hybits – Reusable Dishware Solutions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg: #FEFBF6;
+    --heading: #1A382E;
+    --body: #2C3E37;
+    --accent: #348D74;
+    --accent2: #58B692;
+    --card: #FFFFFF;
+    --mute: #8A9E96;
+    --border: rgba(52,141,116,.08);
+    --shadow: 0 2px 16px rgba(26,56,46,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#e0e0e0;color:var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1400px;margin:0 auto;padding:30px}
+
+.s{background:var(--bg);width:100%;aspect-ratio:16/9;margin-bottom:36px;position:relative;overflow:hidden;display:flex;flex-direction:column;page-break-after:always;page-break-inside:avoid;box-shadow:0 8px 40px rgba(26,56,46,.09)}
+
+h1,h2{font-family:'Playfair Display','DM Serif Display',Georgia,serif;color:var(--heading)}
+h1{font-size:50px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:38px;font-weight:600;line-height:1.15;margin-bottom:12px}
+h3{font-family:'Inter',sans-serif;color:var(--heading);font-size:18px;font-weight:600;margin-bottom:8px}
+h4{font-family:'Inter',sans-serif;color:var(--accent);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+p{font-size:15.5px;line-height:1.72;margin-bottom:12px}
+strong{font-weight:600;color:var(--heading)}
+
+.bar{width:48px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:22px}
+.snum{position:absolute;bottom:26px;right:34px;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:.06em;z-index:5}
+.corner-logo{position:absolute;top:26px;right:30px;width:80px;opacity:.45;z-index:5}
+.icon-circle{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;margin-bottom:14px;flex-shrink:0}
+.icon-circle svg{width:20px;height:20px;fill:#fff}
+.icon-sm{width:36px;height:36px;min-width:36px}
+.icon-sm svg{width:17px;height:17px}
+
+/* ═══ COVER ═══ */
+.cover{display:flex;flex-direction:column;justify-content:space-between;align-items:center;flex:1;padding:60px 80px 48px;text-align:center}
+.cover-top{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center}
+.cover-logo{width:160px;margin-bottom:32px;opacity:.9}
+.cover h1{font-size:48px;color:var(--heading);margin-bottom:10px;letter-spacing:-.02em}
+.cover-sub{font-size:21px;color:var(--body);font-weight:400;margin-bottom:20px;opacity:.8}
+.cover-dots{font-size:13px;font-weight:500;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.cover-bottom{display:flex;flex-direction:column;align-items:center;width:100%}
+.cover-line{width:60px;height:2px;background:var(--accent);border-radius:2px;margin-bottom:16px}
+.cover-tagline{font-family:'Playfair Display',serif;font-size:16px;color:var(--mute);font-weight:400;margin-bottom:24px;letter-spacing:.04em}
+.cover-icons{display:flex;gap:48px}
+.cover-icon-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cover-icon-item span{font-size:11.5px;font-weight:600;color:var(--heading);letter-spacing:.06em;text-transform:uppercase}
+.cover-icon-circle{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;background:transparent}
+.cover-icon-circle svg{width:22px;height:22px;fill:var(--accent)}
+
+/* ═══ CLOSING ═══ */
+.closing{display:flex;flex-direction:column;justify-content:space-between;align-items:center;flex:1;padding:56px 80px 40px;text-align:center}
+.closing-top{display:flex;flex-direction:column;align-items:center}
+.closing-top h1{font-size:42px;color:var(--heading);margin-bottom:4px}
+.closing-pillars{display:flex;gap:52px;justify-content:center;align-items:flex-start}
+.closing-pillar{display:flex;flex-direction:column;align-items:center;max-width:260px;gap:10px}
+.closing-pillar h3{font-size:15px;color:var(--heading);text-transform:uppercase;letter-spacing:.08em;margin:0}
+.closing-pillar p{font-size:13.5px;line-height:1.6;color:var(--body);margin:0;opacity:.85}
+.closing-footer{border-top:1px solid var(--border);padding-top:16px;width:100%;max-width:600px}
+.closing-footer p{font-size:14px;color:var(--mute);font-style:italic;margin:0;letter-spacing:.02em}
+
+/* ═══ HERO ═══ */
+.hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;flex:1;padding:60px 90px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(26,56,46,.92) 0%,rgba(26,56,46,.78) 50%,rgba(52,141,116,.65) 100%);z-index:1}
+.hero>*{position:relative;z-index:2}
+.hero .logo{width:200px;margin-bottom:28px;filter:brightness(0) invert(1);opacity:.9}
+.hero h1{color:#fff;margin-bottom:12px}
+.hero h2{color:#fff;margin-bottom:12px}
+.hero .sub{color:rgba(255,255,255,.78);font-size:19px;font-weight:400;line-height:1.6;margin-bottom:34px}
+.hero p{color:rgba(255,255,255,.82);max-width:700px}
+.hero .tags{display:flex;gap:12px}
+.hero .tag{padding:9px 24px;border-radius:24px;font-size:12px;font-weight:500;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.hero.hero-dim::before{background:linear-gradient(160deg,rgba(26,56,46,.75) 0%,rgba(26,56,46,.6) 50%,rgba(52,141,116,.45) 100%)}
+
+/* ═══ STATEMENT (centered, no bg image) ═══ */
+.statement{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;flex:1;padding:60px 100px}
+.statement .logo-sm{width:120px;margin-bottom:20px;opacity:.8}
+.statement .big-text{font-family:'Playfair Display',serif;font-size:30px;color:var(--heading);line-height:1.4;max-width:750px;margin-bottom:24px;font-weight:500}
+
+/* ═══ SPLIT ═══ */
+.split{display:grid;grid-template-columns:55% 45%;flex:1}
+.split-text{padding:52px 48px 52px 72px;display:flex;flex-direction:column;justify-content:center}
+.split-text h3{margin-top:16px}
+.split-text p{font-size:15px}
+.split-img{position:relative;overflow:hidden}
+.split-img img{width:100%;height:100%;object-fit:cover;display:block}
+.split-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 10%);pointer-events:none}
+
+/* ═══ PADDED + GRIDS ═══ */
+.pad{padding:52px 72px;display:flex;flex-direction:column;justify-content:center;flex:1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}
+.card{background:var(--card);border-radius:14px;padding:30px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.card h4{margin-bottom:10px}
+.card p{font-size:14.5px;line-height:1.68;margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.card-top{border-top:3px solid var(--accent)}
+
+/* ═══ FLOW STRIP ═══ */
+.flow-row{display:flex;align-items:center;justify-content:center;margin:20px 0 8px;flex-wrap:wrap;gap:4px}
+.flow-pill{padding:10px 18px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.flow-sep{padding:0 5px;color:var(--accent);font-size:16px;font-weight:600}
+.flow-lg .flow-pill{padding:14px 24px;font-size:14px;border-radius:10px}
+.flow-lg .flow-sep{font-size:20px;padding:0 8px}
+
+/* ═══ COMPACT STEP GRID ═══ */
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.sc{background:var(--card);border-radius:12px;padding:18px 20px;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:14px}
+.sc .badge{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-text h3{font-size:14px;margin-bottom:3px}
+.sc-text p{font-size:12.5px;line-height:1.5;margin:0}
+
+/* ═══ JOURNEY GRID ═══ */
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+.jc{background:var(--card);border-radius:14px;padding:28px 22px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow)}
+.jc .jnum{font-size:36px;font-weight:700;color:var(--accent);font-family:'Playfair Display',serif;margin-bottom:8px;line-height:1}
+.jc h3{font-size:15px;margin-bottom:5px}
+.jc p{font-size:13px;line-height:1.5;margin:0;color:var(--mute)}
+
+/* ═══ BULLET LIST ═══ */
+.bl{list-style:none;padding:0;margin:8px 0}
+.bl li{position:relative;padding-left:20px;margin-bottom:9px;font-size:14.5px;line-height:1.65}
+.bl li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--accent);border-radius:50%}
+
+/* ═══ CALLOUT ═══ */
+.callout{background:rgba(52,141,116,.035);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 22px;margin-top:16px}
+.callout p{margin:0;font-size:14.5px;line-height:1.7}
+
+/* ═══ GLASS CARD ═══ */
+.glass-card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border-radius:14px;padding:26px 22px;border:1px solid rgba(255,255,255,.13);text-align:center}
+.glass-card h3{color:#fff;font-size:15.5px;margin-bottom:6px}
+.glass-card p{color:rgba(255,255,255,.65);font-size:13.5px;line-height:1.55;margin:0}
+
+/* ═══ DL BTN ═══ */
+.dl-btn{position:fixed;top:22px;right:22px;background:var(--heading);color:#fff;padding:13px 26px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;box-shadow:0 4px 18px rgba(0,0,0,.16);cursor:pointer;border:none;z-index:999;transition:all .2s}
+.dl-btn:hover{opacity:.88;transform:translateY(-1px)}
+.dl-sub{font-size:10px;margin-top:3px;opacity:.65}
+
+/* ═══ PRINT ═══ */
+@media print{
+    body{background:#fff}
+    .wrap{max-width:100%;padding:0;margin:0}
+    .s{width:100vw;height:100vh;margin:0;box-shadow:none;border-radius:0;page-break-after:always;page-break-inside:avoid}
+    .s:last-child{page-break-after:auto}
+    .dl-btn{display:none}
+    .corner-logo{opacity:.7}
+    .hero .logo{filter:brightness(0) invert(1)}
+}
+@page{size:A4 landscape;margin:0}
+</style>
+</head>
+<body>
+
+<button class="dl-btn" onclick="window.print()">
+    <div>Download as PDF</div>
+    <div class="dl-sub">Ctrl + P → Save as PDF</div>
+</button>
+
+<div class="wrap">
+
+
+<!-- ═══ 1. COVER ═══ -->
+<div class="s">
+    <div class="cover">
+        <div class="cover-top">
+            <img src="images/hybits-logo.png" alt="Hybits" class="cover-logo">
+            <h1>Reusable Dishware Systems</h1>
+            <p class="cover-sub">for Corporate Dining &amp; Events</p>
+            <div class="cover-dots">Process &nbsp;•&nbsp; Hygiene &nbsp;•&nbsp; Sustainability</div>
+        </div>
+        <div class="cover-bottom">
+            <div class="cover-line"></div>
+            <p class="cover-tagline">Sterilised Dishware Solutions</p>
+            <div class="cover-icons">
+                <div class="cover-icon-item">
+                    <div class="cover-icon-circle">
+                        <svg viewBox="0 0 24 24"><path d="M18.36 9l.6 3H5.04l.6-3h12.72M20 4H4v2h16V4zm0 3H4l-1 5v2h1v6h10v-6h4v6h2v-6h1v-2l-1-5zM6 18v-4h6v4H6z"/></svg>
+                    </div>
+                    <span>Hygiene</span>
+                </div>
+                <div class="cover-icon-item">
+                    <div class="cover-icon-circle">
+                        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                    </div>
+                    <span>Logistics</span>
+                </div>
+                <div class="cover-icon-item">
+                    <div class="cover-icon-circle">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    </div>
+                    <span>Reuse</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══ 2. THE REALITY ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>The Reality of<br>Large-Scale Dining</h2>
+            <div class="bar"></div>
+            <p>A corporate cafeteria serving <strong>500 employees</strong> goes through hundreds of plates during a single lunch service.</p>
+            <p>Over a week, that's <strong>thousands</strong>.</p>
+            <p>Managing dishware at that scale quickly becomes an <strong>operational challenge</strong> — in cost, storage, and waste.</p>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step1_segregation.png" alt="Large-scale dining">
+        </div>
+    </div>
+    <span class="snum">02</span>
+</div>
+
+
+<!-- ═══ 3. THE DISPOSABLE PROBLEM ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>The Disposable Problem</h2>
+            <div class="bar"></div>
+            <ul class="bl">
+                <li><strong>Disposable waste</strong> — hundreds of plates, cups, and cutlery thrown out daily.</li>
+                <li><strong>Recurring purchase costs</strong> — new stock ordered every week.</li>
+                <li><strong>Storage issues</strong> — bulk disposables take up valuable space.</li>
+                <li><strong>Waste management</strong> — bags of waste hauled out after every service.</li>
+            </ul>
+            <div class="callout">
+                <p>The cycle repeats: <strong>buy, use, throw, repeat</strong>. Every single day.</p>
+            </div>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step2_prewash.png" alt="Used dishware">
+        </div>
+    </div>
+    <span class="snum">03</span>
+</div>
+
+
+<!-- ═══ 4. WHY IN-HOUSE WASHING FAILS ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="statement">
+        <div class="big-text">Getting plates is easy.<br><strong>Keeping them clean at scale, every day</strong> —<br>that's where most setups fail.</div>
+        <div class="bar" style="margin:0 auto 28px;"></div>
+        <ul class="bl" style="text-align:left; max-width:580px;">
+            <li>Most kitchens <strong>lack high-volume washing equipment</strong>.</li>
+            <li>Manual washing is <strong>inconsistent</strong> and slow.</li>
+            <li><strong>Labour costs increase</strong> as volume grows.</li>
+            <li>Companies that tried in-house reuse <strong>went back to disposables</strong> within months.</li>
+        </ul>
+    </div>
+    <span class="snum">04</span>
+</div>
+
+
+<!-- ═══ 5. INTRODUCING HYBITS ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="statement">
+        <img src="images/hybits-logo.png" class="logo-sm" alt="">
+        <h2 style="font-size:36px; margin-bottom:16px;">Introducing Hybits</h2>
+        <div class="bar" style="margin:0 auto 24px;"></div>
+        <p style="font-size:20px; max-width:650px; margin-bottom:32px;">Hybits manages the <strong>complete dishware cycle</strong>.</p>
+        <div class="flow-row flow-lg">
+            <span class="flow-pill">Supply</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Collection</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Washing</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Sterilisation</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Return</span>
+        </div>
+    </div>
+    <span class="snum">05</span>
+</div>
+
+
+<!-- ═══ 6. WHAT HYBITS DOES ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad">
+        <h2>What Hybits Actually Does</h2>
+        <div class="bar"></div>
+
+        <div class="g3">
+            <div class="card card-top">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M18.36 9l.6 3H5.04l.6-3h12.72M20 4H4v2h16V4zm0 3H4l-1 5v2h1v6h10v-6h4v6h2v-6h1v-2l-1-5zM6 18v-4h6v4H6z"/></svg>
+                </div>
+                <h4>Dishware Supply</h4>
+                <p>Plates, bowls, glasses, cutlery. <strong>Full sets delivered</strong> before each meal service.</p>
+            </div>
+            <div class="card card-top">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M17.66 8 12 2.35 6.34 8A8.02 8.02 0 0 0 4 13.64c0 2 .78 4.11 2.34 5.67a7.99 7.99 0 0 0 11.32 0c1.56-1.56 2.34-3.67 2.34-5.67S19.22 9.56 17.66 8zM6 14c.01-2 .62-3.27 1.76-4.4L12 5.27l4.24 4.38C17.38 10.77 17.99 12 18 14H6z"/></svg>
+                </div>
+                <h4>Centralized Washing</h4>
+                <p><strong>Industrial washing facility.</strong> Automated machines. Controlled cleaning every cycle.</p>
+            </div>
+            <div class="card card-top">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                </div>
+                <h4>Collection &amp; Logistics</h4>
+                <p><strong>Pickup and return cycle.</strong> We bring crates, load up, and transport both ways.</p>
+            </div>
+        </div>
+    </div>
+    <span class="snum">06</span>
+</div>
+
+
+<!-- ═══ 7. THE SERVICE CYCLE ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad" style="align-items:center; text-align:center;">
+        <h2>The Hybits Service Cycle</h2>
+        <div class="bar" style="margin:0 auto 22px;"></div>
+        <p style="max-width:600px; margin-bottom:8px;">This cycle repeats for <strong>every meal, every day</strong>.</p>
+
+        <div class="flow-row flow-lg" style="margin:32px 0;">
+            <span class="flow-pill">Delivery</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Meal Service</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Collection</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Washing</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Sterilisation</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Packing</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Next Delivery</span>
+        </div>
+
+        <div class="callout" style="max-width:600px; margin-top:24px;">
+            <p>Your team serves the meal. <strong>We handle everything before and after.</strong></p>
+        </div>
+    </div>
+    <span class="snum">07</span>
+</div>
+
+
+<!-- ═══ 8. JOURNEY OF A PLATE ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad" style="align-items:center; text-align:center;">
+        <h2>The Journey of a Hybits Plate</h2>
+        <div class="bar" style="margin:0 auto 22px;"></div>
+
+        <div class="jgrid">
+            <div class="jc">
+                <div class="jnum">1</div>
+                <h3>Delivered Clean</h3>
+                <p>Plate arrives at your facility, washed and packed.</p>
+            </div>
+            <div class="jc">
+                <div class="jnum">2</div>
+                <h3>Used During Meal</h3>
+                <p>Served to an employee or guest at the cafeteria.</p>
+            </div>
+            <div class="jc">
+                <div class="jnum">3</div>
+                <h3>Collected After Service</h3>
+                <p>Our crew picks it up in crates after the meal.</p>
+            </div>
+            <div class="jc">
+                <div class="jnum">4</div>
+                <h3>Washed at Facility</h3>
+                <p>Goes through <strong>automated washing</strong> with industrial machines.</p>
+            </div>
+            <div class="jc">
+                <div class="jnum">5</div>
+                <h3>Sterilised &amp; Dried</h3>
+                <p><strong>High-temperature rinse</strong> and machine drying. No hand contact.</p>
+            </div>
+            <div class="jc">
+                <div class="jnum">6</div>
+                <h3>Packed &amp; Ready Again</h3>
+                <p><strong>Hygienic packing</strong> in a clean zone. Ready for the next delivery.</p>
+            </div>
+        </div>
+    </div>
+    <span class="snum">08</span>
+</div>
+
+
+<!-- ═══ 9. HYGIENE MATTERS ═══ -->
+<div class="s">
+    <div class="statement">
+        <img src="images/hybits-logo.png" class="logo-sm" alt="">
+        <h2 style="font-size:46px; margin-bottom:22px;">Hygiene Matters</h2>
+        <div class="bar" style="margin:0 auto 28px;"></div>
+        <p class="big-text">Every dish that leaves the Hybits facility<br>passes through a <strong>controlled 6-step<br>washing and sterilisation process</strong>.</p>
+    </div>
+    <span class="snum">09</span>
+</div>
+
+
+<!-- ═══ 10. 6-STEP HYGIENE SYSTEM ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad">
+        <h2>Hybits 6-Step Hygiene System</h2>
+        <div class="bar"></div>
+
+        <div class="flow-row" style="margin-bottom:4px;">
+            <span class="flow-pill">Segregation</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Pre-Wash</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Machine Wash</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Hot Rinse</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Drying</span><span class="flow-sep">→</span>
+            <span class="flow-pill">Packing</span>
+        </div>
+
+        <div class="sc-grid">
+            <div class="sc">
+                <div class="icon-circle icon-sm"><svg viewBox="0 0 24 24"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg></div>
+                <div class="sc-text"><h3>Segregation</h3><p>Items sorted by type into separate washing lines.</p></div>
+            </div>
+            <div class="sc">
+                <div class="icon-circle icon-sm"><svg viewBox="0 0 24 24"><path d="M17.66 8L12 2.35 6.34 8A8.02 8.02 0 0 0 4 13.64c0 2 .78 4.11 2.34 5.67a7.99 7.99 0 0 0 11.32 0c1.56-1.56 2.34-3.67 2.34-5.67S19.22 9.56 17.66 8z"/></svg></div>
+                <div class="sc-text"><h3>Pre-Wash</h3><p>Food scraps removed. <strong>Grease rinsed off</strong> by hand.</p></div>
+            </div>
+            <div class="sc">
+                <div class="icon-circle icon-sm"><svg viewBox="0 0 24 24"><path d="M9.17 16.83a4.008 4.008 0 0 0 5.66 0 4.008 4.008 0 0 0 0-5.66l-2.83-2.83-2.83 2.83a4.008 4.008 0 0 0 0 5.66zM18 2.01L6 2c-1.11 0-2 .89-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V4c0-1.11-.89-1.99-2-1.99zM10 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM7 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 16H6V10h12v10z"/></svg></div>
+                <div class="sc-text"><h3>Machine Wash</h3><p><strong>Automated washing</strong> with <strong>sulphate-free cleaning liquid</strong>.</p></div>
+            </div>
+            <div class="sc">
+                <div class="icon-circle icon-sm"><svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></div>
+                <div class="sc-text"><h3>Hot Rinse</h3><p><strong>High-temperature rinse.</strong> Sanitises on contact.</p></div>
+            </div>
+            <div class="sc">
+                <div class="icon-circle icon-sm"><svg viewBox="0 0 24 24"><path d="M14.5 17c0 1.65-1.35 3-3 3s-3-1.35-3-3h2c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1H2v-2h9.5c1.65 0 3 1.35 3 3zM19 6.5C19 4.57 17.43 3 15.5 3S12 4.57 12 6.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S16.33 8 15.5 8H2v2h13.5c1.93 0 3.5-1.57 3.5-3.5zm-.5 4.5H2v2h16.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5v2c1.93 0 3.5-1.57 3.5-3.5S20.43 11 18.5 11z"/></svg></div>
+                <div class="sc-text"><h3>Machine Drying</h3><p>Heat-dried inside the unit. <strong>No hand contact.</strong></p></div>
+            </div>
+            <div class="sc">
+                <div class="icon-circle icon-sm"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1 0-2 1-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg></div>
+                <div class="sc-text"><h3>Hygienic Packing</h3><p><strong>Packed in a separate clean zone.</strong></p></div>
+            </div>
+        </div>
+    </div>
+    <span class="snum">10</span>
+</div>
+
+
+<!-- ═══ 11. STEP 1 — SEGREGATION & PRE-WASH ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>Step 1 — Segregation<br>&amp; Pre-Wash</h2>
+            <div class="bar"></div>
+            <p>When dishes arrive at the facility, the first thing that happens is <strong>sorting</strong>.</p>
+            <ul class="bl">
+                <li><strong>Plates, bowls, glasses, cutlery</strong> — each type goes into its own line.</li>
+                <li>All <strong>food waste is removed</strong> and disposed of separately.</li>
+                <li>Grease and dried residue get a <strong>hand rinse</strong> before the machine cycle.</li>
+            </ul>
+            <div class="callout">
+                <p>This prep step ensures the <strong>automated washing</strong> works at full efficiency.</p>
+            </div>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step1_segregation.png" alt="Segregation">
+        </div>
+    </div>
+    <span class="snum">11</span>
+</div>
+
+
+<!-- ═══ 12. STEP 2 — AUTOMATED WASHING ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>Step 2 — Automated<br>Washing</h2>
+            <div class="bar"></div>
+            <p>Dishes enter the commercial <strong>automated washing</strong> machine.</p>
+            <ul class="bl">
+                <li><strong>Controlled chemical dosing</strong> — detergent auto-dispensed in the correct amount.</li>
+                <li><strong>Sulphate-free cleaning liquid</strong> — food-grade. No harmful residues.</li>
+                <li>High-pressure spray arms remove grease and residue.</li>
+                <li>Consistent output on <strong>every cycle</strong>.</li>
+            </ul>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step3_washing.png" alt="Machine washing">
+        </div>
+    </div>
+    <span class="snum">12</span>
+</div>
+
+
+<!-- ═══ 13. STEP 3 — HIGH-TEMP RINSE ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>Step 3 — High-Temperature<br>Rinse</h2>
+            <div class="bar"></div>
+            <p>After washing, dishes pass through a <strong>high-temperature rinse</strong>.</p>
+            <ul class="bl">
+                <li><strong>Hot water sanitation</strong> strips remaining soap residue.</li>
+                <li>Sanitises the dishware on contact.</li>
+                <li>This is the <strong>sterilisation</strong> stage — it makes dishes food-safe.</li>
+            </ul>
+            <div class="callout">
+                <p>Temperature-controlled. <strong>Same result every cycle.</strong></p>
+            </div>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step4_rinse.png" alt="High-temperature rinse">
+        </div>
+    </div>
+    <span class="snum">13</span>
+</div>
+
+
+<!-- ═══ 14. STEP 4 — MACHINE DRYING ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>Step 4 — Machine Drying</h2>
+            <div class="bar"></div>
+            <p>Dishes are <strong>heat-dried inside the machine</strong>.</p>
+            <ul class="bl">
+                <li>Residual heat from the rinse cycle starts the drying.</li>
+                <li>Hot air completes it inside the unit.</li>
+                <li><strong>No towels. No cloths. No manual wiping.</strong></li>
+                <li>Zero hand contact with clean items.</li>
+            </ul>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step5_drying.png" alt="Machine drying">
+        </div>
+    </div>
+    <span class="snum">14</span>
+</div>
+
+
+<!-- ═══ 15. STEP 5 & 6 — HYGIENIC PACKING ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>Steps 5 &amp; 6 — Hygienic<br>Stacking &amp; Packing</h2>
+            <div class="bar"></div>
+            <p>Once dry, dishes move to the <strong>packing area</strong>.</p>
+            <ul class="bl">
+                <li>The clean zone is <strong>physically separated</strong> from the dirty zone.</li>
+                <li>Dishes are carefully stacked and placed into <strong>transport crates</strong>.</li>
+                <li><strong>Hygienic packing</strong> — minimal contact, controlled environment.</li>
+                <li>Ready for the next <strong>delivery cycle</strong>.</li>
+            </ul>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step6_packing.png" alt="Hygienic packing">
+        </div>
+    </div>
+    <span class="snum">15</span>
+</div>
+
+
+<!-- ═══ 16. HYGIENE ASSURANCE ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad" style="align-items:center; text-align:center;">
+        <h2>Hygiene Assurance</h2>
+        <div class="bar" style="margin:0 auto 22px;"></div>
+        <p style="max-width:650px; margin-bottom:28px;">Every control in our process exists to answer one question: <em><strong>is it actually clean?</strong></em></p>
+
+        <div class="g3" style="max-width:1000px;">
+            <div class="card card-top" style="text-align:left;">
+                <h4>Facility Controls</h4>
+                <ul class="bl">
+                    <li><strong>Centralized washing facility</strong></li>
+                    <li>Separate dirty &amp; clean zones</li>
+                    <li>Industrial-grade machines</li>
+                </ul>
+            </div>
+            <div class="card card-top" style="text-align:left;">
+                <h4>Chemical Controls</h4>
+                <ul class="bl">
+                    <li><strong>Controlled chemical dosing</strong></li>
+                    <li><strong>Sulphate-free cleaning liquid</strong></li>
+                    <li>Auto-dispensed, food-grade</li>
+                </ul>
+            </div>
+            <div class="card card-top" style="text-align:left;">
+                <h4>Temperature &amp; Handling</h4>
+                <ul class="bl">
+                    <li><strong>High-temperature rinse</strong></li>
+                    <li>Machine drying only</li>
+                    <li><strong>No hand contact</strong> post-wash</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <span class="snum">16</span>
+</div>
+
+
+<!-- ═══ 17. CAPACITY & OPERATIONS ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="split">
+        <div class="split-text">
+            <h2>Capacity &amp; Operations</h2>
+            <div class="bar"></div>
+
+            <ul class="bl">
+                <li><strong>2,000+ plates per shift</strong> at current throughput.</li>
+                <li><strong>Multiple wash cycles</strong> running each day.</li>
+                <li><strong>Dedicated washing facility</strong> with separate inbound/outbound zones.</li>
+                <li>Own <strong>logistics fleet</strong> for pickups and deliveries.</li>
+                <li><strong>Client-wise inventory tracking</strong> — your items stay in your batch.</li>
+            </ul>
+
+            <div class="callout">
+                <p>When your volume grows, we add cycles. <strong>The process doesn't change.</strong></p>
+            </div>
+        </div>
+        <div class="split-img">
+            <img src="images/img_step3_washing.png" alt="Washing facility">
+        </div>
+    </div>
+    <span class="snum">17</span>
+</div>
+
+
+<!-- ═══ 18. OPERATIONAL BENEFITS ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad">
+        <h2>Operational Benefits</h2>
+        <div class="bar"></div>
+
+        <div class="g3">
+            <div class="card card-top">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                </div>
+                <h4>Operational</h4>
+                <ul class="bl">
+                    <li><strong>No dishwashing staff</strong> needed.</li>
+                    <li>No washing equipment to buy.</li>
+                    <li>Disposables off your order list.</li>
+                </ul>
+            </div>
+            <div class="card card-top">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
+                </div>
+                <h4>Sustainability</h4>
+                <ul class="bl">
+                    <li><strong>Reduced waste</strong> from cafeteria.</li>
+                    <li>Fewer disposables in landfill.</li>
+                    <li>Real ESG reporting data.</li>
+                </ul>
+            </div>
+            <div class="card card-top">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+                <h4>Hygiene</h4>
+                <ul class="bl">
+                    <li><strong>Controlled washing process.</strong></li>
+                    <li>Auditable and documented.</li>
+                    <li>Same standard every cycle.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <span class="snum">18</span>
+</div>
+
+
+<!-- ═══ 19. WHERE HYBITS WORKS ═══ -->
+<div class="s">
+    <img src="images/hybits-logo.png" class="corner-logo" alt="">
+    <div class="pad">
+        <h2>Where Hybits Works</h2>
+        <div class="bar"></div>
+
+        <div class="g3">
+            <div class="card card-top">
+                <h4>Corporate Cafeterias</h4>
+                <p><strong>Daily meals</strong> for 200–2,000 employees. Morning delivery, afternoon pickup. Also fits coworking kitchens.</p>
+            </div>
+            <div class="card card-top">
+                <h4>Events &amp; Functions</h4>
+                <p>Conferences, weddings, town halls — <strong>any setting where disposables don't fit</strong>. Supply and collect same day.</p>
+            </div>
+            <div class="card card-top">
+                <h4>Institutions &amp; Campuses</h4>
+                <p>Hospitals, government canteens, training centres. <strong>Recurring meals</strong> with hygiene compliance built in.</p>
+            </div>
+        </div>
+    </div>
+    <span class="snum">19</span>
+</div>
+
+
+<!-- ═══ 20. CLOSING ═══ -->
+<div class="s">
+    <div class="closing">
+        <div class="closing-top">
+            <img src="images/hybits-logo.png" alt="Hybits" class="cover-logo">
+            <h1>Reusable Dishware Systems</h1>
+            <div class="cover-line" style="margin-top:8px;"></div>
+        </div>
+        <div class="closing-pillars">
+            <div class="closing-pillar">
+                <div class="cover-icon-circle"><svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></div>
+                <h3><strong>Structured Operations</strong></h3>
+                <p>A complete cycle of delivery, collection, washing, and return.</p>
+            </div>
+            <div class="closing-pillar">
+                <div class="cover-icon-circle"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+                <h3><strong>Controlled Hygiene</strong></h3>
+                <p>Automated washing with <strong>sulphate-free cleaning</strong> and <strong>high-temperature sanitisation</strong>.</p>
+            </div>
+            <div class="closing-pillar">
+                <div class="cover-icon-circle"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+                <h3><strong>Reusable Dining</strong></h3>
+                <p>A practical alternative to single-use disposables in large-scale dining.</p>
+            </div>
+        </div>
+        <div class="closing-footer">
+            <p>Making large-scale dining cleaner, simpler, and more responsible.</p>
+        </div>
+    </div>
+    <span class="snum">20</span>
+</div>
+
+
+</div>
+</body>
+</html>
